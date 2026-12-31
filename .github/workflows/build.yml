@@ -10,6 +10,9 @@ jobs:
         with: {gradle-version: "8.7"}
       - run: |
           unzip AirSwipe.zip
+          SRC=AirSwipe/app/src/main/java/com/airswipe
+          sed -i 's/now - since < 400/now - since < 250/; s/155f/150f/g' $SRC/Gestures.kt
+          sed -i 's/reading.confidence < 0.5f/reading.confidence < 0.3f/' $SRC/CameraService.kt
           curl -fL -o AirSwipe/app/src/main/assets/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
           gradle -p AirSwipe assembleDebug
       - uses: actions/upload-artifact@v4
